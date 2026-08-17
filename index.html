@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای کامران 🎬</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    color:white;
+    background:
+    radial-gradient(circle at 50% 20%,#3b2160 0%,#100b18 35%,#030306 100%);
+}
+
+.screen{
+    position:absolute;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+
+.screen.active{
+    display:flex;
+}
+
+.box{
+    width:100%;
+    max-width:600px;
+    text-align:center;
+    padding:30px;
+    background:rgba(15,10,25,.82);
+    border:1px solid #45315b;
+    border-radius:28px;
+    box-shadow:0 20px 80px rgba(0,0,0,.7);
+    backdrop-filter:blur(15px);
+}
+
+.small{
+    color:#b99bdd;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:70px;
+    margin:0;
+    letter-spacing:5px;
+    text-shadow:0 0 35px #b66cff;
+}
+
+p{
+    color:#aaa1b4;
+    line-height:2;
+}
+
+button{
+    border:0;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.start{
+    margin-top:20px;
+    padding:16px 35px;
+    border-radius:50px;
+    background:linear-gradient(90deg,#7044e8,#c45fe3);
+    box-shadow:0 10px 35px #713fe966;
+    font-weight:bold;
+}
+
+.question{
+    font-size:22px;
+    font-weight:bold;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.answers{
+    display:grid;
+    gap:12px;
+}
+
+.answer{
+    padding:16px;
+    border-radius:18px;
+    background:#18121f;
+    border:1px solid #372746;
+    text-align:right;
+    transition:.2s;
+}
+
+.answer:hover{
+    transform:translateY(-3px);
+    border-color:#9b65d7;
+}
+
+.chat{
+    max-height:60vh;
+    overflow:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    text-align:right;
+}
+
+.message{
+    background:#1b1523;
+    padding:14px;
+    border-radius:18px 18px 4px 18px;
+    border:1px solid #34263e;
+    animation:appear .5s;
+}
+
+.message:nth-child(even){
+    align-self:flex-start;
+    border-radius:18px 18px 18px 4px;
+    background:#24172b;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.next{
+    margin-top:20px;
+    padding:14px 28px;
+    border-radius:40px;
+    background:linear-gradient(90deg,#7044e8,#c45fe3);
+}
+
+.final h2{
+    font-size:48px;
+    line-height:1.3;
+    text-shadow:0 0 35px #b867ff;
+}
+
+.cake{
+    font-size:75px;
+}
+
+.confetti{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.confetti span{
+    position:absolute;
+    width:8px;
+    height:16px;
+    top:-20px;
+    animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحه شروع -->
+
+<section class="screen active" id="start">
+<div class="box">
+
+<div class="small">
+A PRIVATE EXPERIENCE
+</div>
+
+<h1>KAMRAN</h1>
+
+<p>
+یک داستان کوتاه.<br>
+چند انتخاب.<br>
+و چند جمله که شاید هنوز ارزش شنیدن داشته باشند...
+</p>
+
+<button class="start" onclick="go('question')">
+🎬 شروع فیلم
+</button>
+
+</div>
+</section>
+
+
+<!-- سوال -->
+
+<section class="screen" id="question">
+<div class="box">
+
+<div class="small">
+SCENE 01
+</div>
+
+<div class="question">
+اگر زندگی تو یک فیلم بود،<br>
+فکر می‌کنی نقش اصلی چه کسی بود؟
+</div>
+
+<div class="answers">
+
+<button class="answer" onclick="go('messages')">
+🎭 قهرمان داستان
+</button>
+
+<button class="answer" onclick="go('messages')">
+🎬 بازیگری که پایان را تغییر می‌دهد
+</button>
+
+<button class="answer" onclick="go('messages')">
+😎 کسی که تا آخر فیلم می‌ماند
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- پیام ها -->
+
+<section class="screen" id="messages">
+<div class="box">
+
+<div class="small">
+SCENE 02 — MEMORY
+</div>
+
+<div class="chat">
+
+<div class="message">
+اون سه ماه بهترین اتفاق زندگیم بود
+</div>
+
+<div class="message">
+مگه میشه آشناییمو باهات بیخیال شم
+</div>
+
+<div class="message">
+ولی از همش مهم تر که خیلی دوست دارم
+</div>
+
+<div class="message">
+اینه که دروغ نمیگی اهل خیانتم‌ نیستی
+</div>
+
+<div class="message">
+همه ی اون چیزایی که میخوان‌ زن آینده م داشته باشه تو همشو داری
+</div>
+
+<div class="message">
+قهر میکنیم ولی جدا نمیشیم
+</div>
+
+<div class="message">
+امشب تاصبح خوابتو دیدم 🥲
+</div>
+
+<div class="message">
+دلم برات تنگ شده بود خیلی🤍
+</div>
+
+<div class="message">
+جز تو کسیو نمیبینم
+</div>
+
+<div class="message">
+خوشحالم دوباره باهم حرف میزنیم
+</div>
+
+<div class="message">
+تو مهربونه خودمی همه کسمی باران
+</div>
+
+</div>
+
+<button class="next" onclick="go('finalQuestion')">
+ادامه 🎬
+</button>
+
+</div>
+</section>
+
+
+<!-- سوال آخر -->
+
+<section class="screen" id="finalQuestion">
+<div class="box">
+
+<div class="small">
+FINAL SCENE
+</div>
+
+<div class="question">
+خب کامران...<br>
+آماده‌ای برای آخرین صحنه؟
+</div>
+
+<div class="answers">
+
+<button class="answer" onclick="finish()">
+🎂 آره، بریم!
+</button>
+
+<button class="answer" onclick="finish()">
+🎬 کات! صحنه آخر رو شروع کن
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- پایان -->
+
+<section class="screen" id="final">
+
+<div class="confetti" id="confetti"></div>
+
+<div class="box final">
+
+<div class="cake">
+🎂
+</div>
+
+<div class="small">
+THE FINAL SCENE
+</div>
+
+<h2>
+تولدت مبارک<br>
+کامران 🤍
+</h2>
+
+<p>
+بعضی آدم‌ها فقط وارد یک داستان نمی‌شن...<br>
+خودشون تبدیل به بخشی از داستان می‌شن.
+</p>
+
+<div class="small">
+CUT TO BLACK • END
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+function go(id){
+
+    document.querySelectorAll(".screen")
+    .forEach(screen=>{
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id)
+    .classList.add("active");
+
+}
+
+
+function finish(){
+
+    go("final");
+
+    const container =
+    document.getElementById("confetti");
+
+    for(let i=0;i<60;i++){
+
+        const piece =
+        document.createElement("span");
+
+        piece.style.left =
+        Math.random()*100+"%";
+
+        piece.style.background =
+        ["#b86cff","#ff69c9","#ffd166","#6ee7ff"][i%4];
+
+        piece.style.animationDelay =
+        -Math.random()*4+"s";
+
+        container.appendChild(piece);
+
+    }
+
+}
+
+</script>
+
+</body>
+  </html>
